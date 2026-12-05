@@ -11,7 +11,6 @@
         <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
         <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
         <link rel="stylesheet" href="./resources/qgis2web.css">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
         <style>
         html, body {
             background-color: #ffffff;
@@ -21,105 +20,6 @@
             color: #444444!important;
             border-radius: 0px;
         }
-        /* added styling */
-        /* ecoLatinos Brand Theme for OpenLayers Popups */
-        .ol-popup {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-            background-color: #ffffff !important;
-            border: 1px solid #e2e8f0 !important;
-            border-radius: 14px !important;
-            box-shadow: 0 12px 32px rgba(23, 23, 23, 0.14) !important;
-            padding: 0 !important;
-            overflow: hidden;
-            min-width: 240px;
-            max-width: 340px;
-        }
-        .ol-popup:after {
-            border-top-color: #ffffff !important;
-        }
-        .ol-popup:before {
-            border-top-color: #e2e8f0 !important;
-        }
-        
-        .ol-popup-closer {
-            top: 8px !important;
-            right: 10px !important;
-            color: #ffffff !important;
-            background-color: #3C5494 !important;
-            width: 22px;
-            height: 22px;
-            line-height: 21px;
-            text-align: center;
-            border-radius: 50%;
-            font-size: 13px;
-            font-weight: 700;
-            text-decoration: none !important;
-            transition: background-color 0.2s ease;
-        }
-        .ol-popup-closer:hover {
-            background-color: #3CB434 !important;
-            color: #ffffff !important;
-        }
-        #popup-content {
-            padding: 14px 16px !important;
-            color: #171717 !important;
-            font-size: 13.5px;
-            line-height: 1.5;
-            max-height: 300px;
-            overflow-y: auto;
-        }
-        #popup-content strong:first-child,
-        #popup-content h3,
-        #popup-content h4 {
-            display: block;
-            color: #3C5494 !important;
-            font-size: 15px;
-            font-weight: 700;
-            border-bottom: 2px solid #6CBA83;
-            padding-bottom: 6px;
-            margin-bottom: 8px;
-            padding-right: 22px;
-        }
-        #popup-content table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        #popup-content td,
-        #popup-content th {
-            padding: 5px 4px !important;
-            border-bottom: 1px solid #f2f2f2;
-            color: #171717 !important;
-            vertical-align: top;
-        }
-        #popup-content tr:last-child td,
-        #popup-content tr:last-child th {
-            border-bottom: none;
-        }
-        #popup-content a {
-            color: #009245 !important;
-            font-weight: 600;
-            text-decoration: none;
-            border-bottom: 1px solid #6CBA83;
-            transition: color 0.2s ease;
-        }
-        #popup-content a:hover {
-            color: #3C5494 !important;
-            border-bottom-color: #5BC0D3;
-        }
-        #popup-content::-webkit-scrollbar {
-            width: 6px;
-        }
-        #popup-content::-webkit-scrollbar-track {
-            background: #f2f2f2;
-        }
-        #popup-content::-webkit-scrollbar-thumb {
-            background: #6CBA83;
-            border-radius: 3px;
-        }
-        #popup-content::-webkit-scrollbar-thumb:hover {
-            background: #3CB434;
-        }
-        
         .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
             color: #444444!important;
         }
@@ -135,15 +35,15 @@
         } 
         </style>
 
+        <link rel="stylesheet" href="./custom_code/custom.css">
         <style>
         #map {
-            width: 1140px;
+            width: 836px;
             height: 761px;
         }
         </style>
         <title></title>
     </head>
-    
     <body>
         <div id="map">
             <div id="popup" class="ol-popup">
@@ -157,63 +57,12 @@
         <script src="./resources/ol-layerswitcher.js"></script>
         <script src="resources/photon-geocoder-autocomplete.min.js"></script>
         <script src="resources/olms.js"></script>
-        <script src="layers/MarylandCounty_1.js"></script><script src="layers/UnderservedCommunities_2.js"></script><script src="layers/EcoLatinosProject_3.js"></script>
-        <script src="styles/MarylandCounty_1_style.js"></script><script src="styles/UnderservedCommunities_2_style.js"></script><script src="styles/EcoLatinosProject_3_style.js"></script>
+        <script src="layers/MarylandCounty_1.js"></script><script src="layers/UnderdeservedCommunities_2.js"></script><script src="layers/YouthCampFall2025_3.js"></script><script src="layers/YouthCampSummer2026_4.js"></script><script src="layers/Projects_5.js"></script>
+        <script src="styles/MarylandCounty_1_style.js"></script><script src="styles/UnderdeservedCommunities_2_style.js"></script><script src="styles/YouthCampFall2025_3_style.js"></script><script src="styles/YouthCampSummer2026_4_style.js"></script><script src="styles/Projects_5_style.js"></script>
         <script src="./layers/layers.js" type="text/javascript"></script> 
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
-
-        <script>
-function updateHeatmapScale() {
-    var zoom = map.getView().getZoom();
-    // Grow radius from 10px (statewide) up to 65px (neighborhood zoom)
-    var radius = Math.max(10, Math.min(65, Math.pow(1.32, zoom) * 1.4));
-    // Boost individual point weight as points separate on screen
-    heatmapWeight = Math.max(0.18, Math.min(0.85, (zoom - 7) * 0.12));
-
-    lyr_UnderservedCommunities_2.setRadius(radius);
-    lyr_UnderservedCommunities_2.setBlur(radius * 1.4);
-    lyr_UnderservedCommunities_2.changed();
-}
-map.getView().on('change:resolution', updateHeatmapScale);
-updateHeatmapScale();
-</script>
-
-<script>
-new MutationObserver(function() {
-    var box = document.getElementById('popup-content');
-    if (!box || box.querySelector('details')) return;
-
-    var blocks = Array.from(box.querySelectorAll(':scope > ul > li, :scope > table'));
-    var projectBlocks = blocks.filter(function(el) {
-        return /Project Name/i.test(el.textContent);
-    });
-
-    if (projectBlocks.length <= 1) return;
-
-    box.innerHTML = projectBlocks.map(function(block, i) {
-        var table = block.tagName === 'TABLE' ? block : block.querySelector('table');
-        var rows = Array.from(table.querySelectorAll('tr'));
-        var title = 'Project ' + (i + 1);
-
-        var bodyRows = rows.filter(function(tr) {
-            if (/Project Name/i.test(tr.textContent)) {
-                var td = tr.querySelector('td');
-                if (td && td.textContent.trim()) {
-                    title = td.textContent.trim();
-                }
-                return false;
-            }
-            return true;
-        });
-
-        var innerHTML = bodyRows.map(function(tr) { return tr.outerHTML; }).join('');
-
-        return '<details style="margin-bottom:8px;padding:6px 4px;border-bottom:1px solid #e2e8f0;">' +
-               '<summary style="cursor:pointer;font-weight:600;color:#2D3748;padding-right:18px;">' + title + '</summary>' +
-               '<table style="margin-top:6px;"><tbody>' + innerHTML + '</tbody></table></details>';
-    }).join('');
-}).observe(document.getElementById('popup-content'), { childList: true });
-</script>
+        <script src="./custom_code/custom.js"></script>
+        <script src="./custom_code/gallery.js"></script>
     </body>
 </html>

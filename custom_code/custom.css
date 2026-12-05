@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Raleway:wght@300;400;600&display=swap');
+
+/* ================= Popup shell ================= */
+.ol-popup {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    background: #fff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 12px 32px rgba(23, 23, 23, 0.14) !important;
+    padding: 0 !important;
+    overflow: hidden;
+    width: max-content;
+    min-width: 240px;
+    max-width: min(430px, 92vw);
+}
+.ol-popup:after  { border-top-color: #fff !important; }
+.ol-popup:before { border-top-color: #e2e8f0 !important; }
+
+.ol-popup-closer {
+    top: 10px !important;
+    right: 10px !important;
+    z-index: 3;
+    width: 26px;
+    height: 26px;
+    line-height: 25px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff !important;
+    background: #3C5494 !important;
+    text-decoration: none !important;
+    transition: background-color .2s ease;
+}
+.ol-popup-closer:hover { background: #3CB434 !important; color: #fff !important; }
+
+/* ================= Scrollable content ================= */
+#popup-content {
+    padding: 10px 18px 16px !important;
+    color: #5f6f7f !important;
+    font-size: 15px;
+    line-height: 1.5;
+    max-height: min(55vh, 440px);
+    overflow-y: auto;
+    overflow-x: hidden !important;
+}
+#popup-content,
+#popup-content * {
+    box-sizing: border-box;
+}
+
+/* ================= Hide the "Projects" layer-name header ================= */
+#popup-content > strong:first-child,
+#popup-content > h1:first-child,
+#popup-content > h2:first-child,
+#popup-content > h3:first-child,
+#popup-content > h4:first-child,
+#popup-content > summary:first-child,
+#popup-content > a:first-child {
+    display: none !important;
+}
+
+/* ================= Table → compact rows ================= */
+#popup-content table,
+#popup-content tbody { display: block; width: 100%; max-width: 100%; }
+
+#popup-content tbody {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+}
+#popup-content tr {
+    flex: 0 0 100%;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr);
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+#popup-content td,
+#popup-content th {
+    display: block;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding: 0 !important;
+    border: none !important;
+    color: #5f6f7f !important;
+    vertical-align: top;
+}
+#popup-content td:first-child,
+#popup-content th {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #3C5494 !important;
+    padding-top: 3px !important;
+    white-space: normal !important;
+}
+
+/* ================= Project title: first row, only if it is a single cell ================= */
+#popup-content tr:first-child:has(> td:only-child),
+#popup-content tr:first-child:has(> th:only-child) {
+    display: block !important;
+    padding: 12px 38px 8px 0 !important;
+    margin-bottom: 6px;
+    border-bottom: 2px solid #6CBA83 !important;
+}
+#popup-content tr:first-child > td:only-child,
+#popup-content tr:first-child > th:only-child {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: normal;
+    color: #009245 !important;
+}
+
+/* ================= Hide empty rows (unused Photo1-Photo6 slots) ================= */
+#popup-content tr:has(td:empty),
+#popup-content td:empty {
+    display: none !important;
+    padding: 0 !important;
+    border: none !important;
+}
+#popup-content tr:not(:first-child):has(> td:only-child):not(:has(img)):not(:has(a)) {
+    display: none !important;
+}
+
+/* ================= Photos: 2-column grid, uniform crop ================= */
+#popup-content tr:has(img) {
+    flex: 0 0 calc(50% - 4px);
+    display: block;
+    padding: 4px 0;
+    border-bottom: none;
+}
+#popup-content img {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 0;
+}
+
+/* ================= Overlapping-projects menu (▼ / ▶ list) ================= */
+#popup-content details {
+    border-bottom: 1px solid #e6e6e6;
+}
+#popup-content summary {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #009245 !important;
+    padding: 10px 34px 10px 0;
+    cursor: pointer;
+}
+#popup-content summary:hover {
+    color: #3C5494 !important;
+}
+
+/* ================= Links ================= */
+#popup-content a {
+    color: #009245 !important;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid #6CBA83;
+    transition: color .2s ease;
+}
+#popup-content a:hover {
+    color: #3C5494 !important;
+    border-bottom-color: #5BC0D3;
+}
+
+/* ================= Scrollbar ================= */
+#popup-content::-webkit-scrollbar { width: 6px; }
+#popup-content::-webkit-scrollbar-track { background: transparent; }
+#popup-content::-webkit-scrollbar-thumb { background: #6CBA83; border-radius: 3px; }
+#popup-content::-webkit-scrollbar-thumb:hover { background: #3CB434; }
