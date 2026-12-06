@@ -3,8 +3,8 @@
 /* ================= Popup shell ================= */
 .ol-popup {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-    background: #fff !important;
-    border: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    border: 1px solid #f2f2f2 !important;
     border-radius: 14px !important;
     box-shadow: 0 12px 32px rgba(23, 23, 23, 0.14) !important;
     padding: 0 !important;
@@ -13,8 +13,8 @@
     min-width: 240px;
     max-width: min(430px, 92vw);
 }
-.ol-popup:after  { border-top-color: #fff !important; }
-.ol-popup:before { border-top-color: #e2e8f0 !important; }
+.ol-popup:after  { border-top-color: #ffffff !important; }
+.ol-popup:before { border-top-color: #f2f2f2 !important; }
 
 .ol-popup-closer {
     top: 10px !important;
@@ -27,17 +27,17 @@
     border-radius: 50%;
     font-size: 15px;
     font-weight: 700;
-    color: #fff !important;
+    color: #ffffff !important;
     background: #3C5494 !important;
     text-decoration: none !important;
     transition: background-color .2s ease;
 }
-.ol-popup-closer:hover { background: #3CB434 !important; color: #fff !important; }
+.ol-popup-closer:hover { background: #3CB434 !important; color: #ffffff !important; }
 
 /* ================= Scrollable content ================= */
 #popup-content {
     padding: 10px 18px 16px !important;
-    color: #5f6f7f !important;
+    color: #717171 !important;
     font-size: 15px;
     line-height: 1.5;
     max-height: min(55vh, 440px);
@@ -76,7 +76,7 @@
     grid-template-columns: 124px minmax(0, 1fr);
     gap: 8px;
     padding: 6px 0;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f2f2f2;
 }
 #popup-content td,
 #popup-content th {
@@ -85,7 +85,7 @@
     overflow-wrap: anywhere;
     padding: 0 !important;
     border: none !important;
-    color: #5f6f7f !important;
+    color: #717171 !important;
     vertical-align: top;
 }
 #popup-content td:first-child,
@@ -155,7 +155,7 @@
 
 /* ================= Overlapping-projects menu (▼ / ▶ list) ================= */
 #popup-content details {
-    border-bottom: 1px solid #e6e6e6;
+    border-bottom: 1px solid #f2f2f2 !important;
 }
 #popup-content summary {
     font-family: 'Inter', sans-serif !important;
