@@ -8,12 +8,10 @@
             .filter(function (k) { return /^lyr_/.test(k); })
             .map(function (k) { return window[k]; });
 
-    allLayers.forEach(function (lyr) {
-        if (!lyr || typeof lyr.get !== 'function') return;
-
-        var aliases = lyr.get('fieldAliases') || {};
-        var title = String(lyr.get('title') || '');
-
+    // OpenStreetMap credit (survives re-exports)
+    lyr_OpenStreetMap_0.getSource().setAttributions(
+        'Map data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    );
 
     // 1. Make the Youth Camp boundary 60% opaque so the map shows through
     //    (names must match the layer variables in layers.js)
@@ -156,5 +154,4 @@
         var observer = new MutationObserver(groupOverlappingProjects);
         observer.observe(document.body, { childList: true, subtree: true });
     })();
-    });
 })();
