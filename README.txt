@@ -1,19 +1,9 @@
-# README – Standalone qgis2web Export
+# Map Showcase Demo
 
-This export is completely "self-contained".
+This project is a demo of how an interactive map made in QGIS can be published online.
 
-To view the map, simply open "index.html" by double-clicking it.
-No web server or additional software is required.
+To view it, the map needs to be hosted, otherwise the OpenStreetMap basemap is blocked.
+([More information](https://wiki.openstreetmap.org/wiki/Blocked_tiles)). To my knowledge this can be done by two ways; Hosting the webpage online or by using the Live Server extension in VS Code. Other methods
+and IDEs were not tested. 
 
-The map works because all the required JavaScript libraries are included
-in the export. The application loads the GeoJSON layer data and their styles
-directly from the local files.
-
-## Publishing on a Website
-
-If you upload the entire folder to a web server, the map will work 
-immediately by opening the "index.html" file.
-
-Example:
-
-"https://www.example.com/my-map/index.html"
+All files and folders must be kept together.
