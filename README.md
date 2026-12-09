@@ -1,4 +1,5 @@
 # Map Showcase Demo
+
 This project is a demo of how an interactive map made in QGIS can be published online.
 
 To view it, the map needs to be hosted, otherwise the OpenStreetMap basemap is blocked.
