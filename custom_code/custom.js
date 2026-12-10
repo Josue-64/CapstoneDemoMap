@@ -15,8 +15,9 @@
 
     // 1. Make the Youth Camp boundary 60% opaque so the map shows through
     //    (names must match the layer variables in layers.js)
-    lyr_YouthCampFall2025_3.setOpacity(0.6);
-    lyr_YouthCampSummer2026_4.setOpacity(0.6);
+    lyr_YouthCampFall2025_4.setOpacity(0.6);
+    lyr_YouthCampSummer2026_3.setOpacity(0.6);
+    lyr_MarylandBoundaries_1.setOpacity(0.6);
 
     // 2. Finds the heatmap layer (by type first, then by name as a backup)
     var heatmapLayer = allLayers.find(function (lyr) {
